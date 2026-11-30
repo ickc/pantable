@@ -1,5 +1,7 @@
 # Revision history for Pantable
 
+- v0.15.1: Build-only release: no changes to the code or its behaviour
+    - packaging: builds with uv_build 0.12 or 0.13 (`uv_build>=0.12,<0.14`), so distributions shipping uv_build 0.13 (e.g. Arch Linux) can build it (#80)
 - v0.15.0: Support pandoc 3 and numpy 2
     - allow numpy 2 (`numpy>=1.16,<3`)
     - test against pandoc 3.12 and panflute 2.3: the reference outputs are regenerated, as pandoc 3's markdown writer formats lists and grid tables differently
