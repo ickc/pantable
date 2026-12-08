@@ -10,6 +10,9 @@ lang = "en-US"
 theme = "quarto"
 # the post graph is a hook ([hooks]); the pages' filters are the site's
 local-code = true
+# the pages include the repository's own files (README.md, CHANGELOG.md), above this
+# folder: its read roots
+roots = [".."]
 output = "output"
 
 [listing]
