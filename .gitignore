@@ -83,3 +83,5 @@ docs/_build
 
 # Quarto (it also writes docs/.gitignore)
 docs/_site/
+/docs/output/
+/docs/.para/
