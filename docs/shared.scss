@@ -1,11 +1,11 @@
-// SHARED FILE from https://github.com/ickc/quarto-template. Do not edit it in a
-// site: it is overwritten when the site is synced with the template. Put
-// site-specific styles in `custom.scss`, which every theme loads after this.
+// From https://github.com/ickc/quarto-template, the site's template while Quarto
+// built it; now this site's own. With custom.scss, the source of the Bootstrap
+// themes in _para/site_libs (compiled by Quarto 1.11.9; para.site vendors them).
 
 /*-- scss:defaults --*/
 
 // The families declared by https://font.kolen.dev/assets/faces.css, which the
-// document head links (see `_quarto.yml`). Named here, with fallbacks, rather
+// document head links (see `[theme.vars] header-includes` in parasite.toml). Named here, with fallbacks, rather
 // than read from that stylesheet's custom properties, so the fallback stack
 // survives if font.kolen.dev is unreachable.
 $font-family-base: 'TeX Gyre Schola', Georgia, 'Times New Roman', serif;
@@ -70,7 +70,7 @@ code {
   font-size: 0.9em;
 }
 
-// `code-overflow: wrap` (_quarto.yml) reaches only highlighted blocks
+// `code-overflow: wrap` (the Quarto build's) reaches only highlighted blocks
 // (`code.sourceCode`); a block in a language the highlighter doesn't know, such
 // as `text`, is a plain <pre> and would scroll instead. Wrap those the same way.
 pre > code:not(.sourceCode) {

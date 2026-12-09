@@ -83,10 +83,10 @@ source-include = [
     "docs/**",
     "CHANGELOG.md",
 ]
-# what Quarto writes
+# what para.site writes
 source-exclude = [
-    "docs/_site",
-    "docs/.quarto",
+    "docs/output",
+    "docs/.para",
 ]
 
 # pixi: development environments ###############################################
@@ -132,7 +132,6 @@ pandoc = "3.11.*"
 [tool.pixi.environments]
 default = { features = ["dev"], solve-group = "default" }
 docs = { features = ["docs"], solve-group = "default" }
-para = { features = ["para"], solve-group = "default" }
 lint = { features = ["lint"], solve-group = "default" }
 # CI matrix: python and pandoc versions increase together
 test-py310 = ["test", "py310", "pandoc-3-7", "numpy1"]
@@ -156,31 +155,19 @@ lint = "ruff format --check src tests && ruff check src tests"
 uv = "*"
 
 [tool.pixi.feature.docs.dependencies]
-quarto = ">=1.11.9,<2"
+# the pandoc para.site's build is checked with (Quarto 1.11.9's, the docs' port from it)
+pandoc = "==3.10"
 graphviz = "*"
-# paragraphic, the post graph (ickc/quarto-template's README, "The post graph")
-beautifulsoup4 = "*"
-pyyaml = "*"
 
 [tool.pixi.feature.docs.pypi-dependencies]
-paragraphic = { version = ">=0.2.1,<0.3", extras = ["quarto"] }
+pandoc-para = { version = "==0.4.0", extras = ["search"] }
+# the post graph, a post-render hook in docs/parasite.toml
+paragraphic = ">=0.2.1,<0.3"
 
 [tool.pixi.feature.docs.tasks]
-docs = { cmd = "quarto render docs", description = "Render the documentation site to docs/_site" }
-docs-preview = { cmd = "quarto preview docs", description = "Serve the documentation site with live reload" }
+docs = { cmd = "parasite", cwd = "docs", description = "Build the documentation site with para.site into docs/output (only what changed; --full for everything)" }
+docs-preview = { cmd = "parasite --serve --watch '**/*.md'", cwd = "docs", description = "Serve the documentation site at localhost:5500, rebuilding what you save" }
 dot = { cmd = "make -C docs/dot", description = "Redraw the diagrams in docs/dot" }
-
-# para.site's build of the docs (their port from Quarto), in docs/: `pixi run -e para para-build`
-[tool.pixi.feature.para.dependencies]
-# the pandoc Quarto 1.11.9 runs, so that the two builds compare
-pandoc = "==3.10"
-
-[tool.pixi.feature.para.pypi-dependencies]
-pandoc-para = { version = "==0.4.0", extras = ["search"] }
-paragraphic = { version = ">=0.2.1,<0.3", extras = ["quarto"] }
-
-[tool.pixi.feature.para.tasks]
-para-build = { cmd = "parasite -o output", cwd = "docs", description = "Render the docs in docs/ with para.site to docs/output/" }
 
 [tool.coverage.paths]
 source = [

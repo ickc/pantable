@@ -1,7 +1,7 @@
--- Run the pantable filter, as installed, from Quarto.
+-- Run the pantable filter, as installed, from the site's build.
 --
--- Quarto looks for a JSON filter beside the document rather than on PATH,
--- so the pages list this Lua filter, which hands the document to the
+-- Quarto looked for a JSON filter beside the document rather than on PATH,
+-- so the pages list this Lua filter (para.site runs it the same), which hands the document to the
 -- pantable executable. pandoc runs it from the page's directory, so an
 -- `include` in a table is relative to the page.
 function Pandoc(doc)

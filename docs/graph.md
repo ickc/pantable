@@ -9,10 +9,9 @@ toc: false
 title-block-banner: false
 ---
 
-<!-- SHARED FILE from https://github.com/ickc/quarto-template (the post graph,
-opt-in): do not edit it in a site. graph.json, paragraphic.js and
-paragraphic.css are written into the site root after the render, by
-paragraphic's post-render step. -->
+<!-- From https://github.com/ickc/quarto-template, the site's template while Quarto built it; now this site's own. graph.json, paragraphic.js and
+paragraphic.css are written into the site root after the build, by
+paragraphic (a post-render hook in parasite.toml). -->
 
 Every page on this site, and the links between them. A dot's size is how many pages it links to or is linked from,
 and its colour is the part of the site it is in. Hover over a dot to see what it is connected to, click it to open
