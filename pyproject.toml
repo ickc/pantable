@@ -154,19 +154,20 @@ lint = "ruff format --check src tests && ruff check src tests"
 [tool.pixi.feature.dev.dependencies]
 uv = "*"
 
+# The docs site, built by para (https://github.com/ickc/parasite-rs), installed
+# once per machine in ~/.local/opt/para; pantable (the workspace's) runs as its
+# filter.
 [tool.pixi.feature.docs.dependencies]
-# the pandoc para.site's build is checked with (Quarto 1.11.9's, the docs' port from it)
+# the pandoc pantable converts table cells with
 pandoc = "==3.10"
 graphviz = "*"
 
-[tool.pixi.feature.docs.pypi-dependencies]
-pandoc-para = { version = "==0.4.2", extras = ["search"] }
-# the post graph, a post-render hook in docs/parasite.toml
-paragraphic = ">=0.2.1,<0.3"
-
 [tool.pixi.feature.docs.tasks]
-docs = { cmd = "parasite", cwd = "docs", description = "Build the documentation site with para.site into docs/output (only what changed; --full for everything)" }
-docs-preview = { cmd = "parasite --serve --watch '**/*.md'", cwd = "docs", description = "Serve the documentation site at localhost:5500, rebuilding what you save" }
+para-install = { cmd = "curl -fsSL https://raw.githubusercontent.com/ickc/parasite-rs/main/scripts/install | sh -s -- $HOME/.local/opt/para", description = "Install or update para in ~/.local/opt/para (shared by every site on this machine)" }
+# -o: output/ may be a link to where the site is served, which para follows in a
+# site it does not trust only when named on the command line
+docs = { cmd = "$HOME/.local/opt/para/bin/para build -o output", cwd = "docs", description = "Build the documentation site with para into docs/output (only what changed)" }
+docs-check = { cmd = "$HOME/.local/opt/para/bin/para check -o output", cwd = "docs", description = "Check that every built page is well-formed XHTML5" }
 dot = { cmd = "make -C docs/dot", description = "Redraw the diagrams in docs/dot" }
 
 [tool.coverage.paths]

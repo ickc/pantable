@@ -1,136 +1,83 @@
-# para.site's configuration of this site (ported from Quarto 1.11.9 in December 2026, to the same pages): para.site's defaults.toml documents every key.
-# Built in docs/ (pixi run -e docs docs).
-
+# The docs site's config for para (https://github.com/ickc/parasite-rs), on its
+# para theme. Built with Quarto, then the Python para.site, until December 2026.
+# Built in docs/ by `pixi run -e docs docs`. Trusted (`para trust docs`): it
+# runs pantable and its own filter, and reads files above docs/.
 [site]
 title = "pantable"
 description = "CSV tables in pandoc's Markdown, and back"
 url = "https://ickc.github.io/pantable/"
 lang = "en-US"
-theme = "quarto"
-# the post graph is a hook ([hooks]); the pages' filters are the site's
-local-code = true
-# the pages include the repository's own files (README.md, CHANGELOG.md), above this
-# folder: its read roots
-roots = [".."]
-output = "output"
-
-[listing]
-enabled = false
-
-[feeds]
-rss = false
-atom = false
-
-# Quarto's sitemap.xml and robots.txt come from the theme (its site-url)
-[sitemap]
-enabled = false
-
-[check]
-links = false
-
-[graph]
-enabled = false
-
-# what Quarto renders: every Markdown file
-[[sources]]
-dir = "."
-ext = [".md"]
-format = ["html"]
-exclude = ["_*", "**/_*", "**/_*/**", "output/**"]
-
-# the pages' filters, by the names they give them (in Quarto's order: example-source.lua
-# runs before Quarto's own processing, pantable.lua after)
-[filters."../example-source.lua"]
-lua = "./example-source.lua"
-
-[filters."../pantable.lua"]
-lua = "./pantable.lua"
-
-[filters."pantable.lua"]
-lua = "./pantable.lua"
-
-[files]
-# the site's Bootstrap themes, compiled by Quarto 1.11.9 from shared.scss and custom.scss
-"_para/site_libs" = "site_libs"
-
-# what pages link to is copied (Quarto copies the files a page links to)
-[media.folders]
-"" = ""
-
-[navigation]
-navbar.left = [
-    { href = "index.md", text = "Home" },
-    { href = "graph.md", text = "Graph" },
-    { text = "Examples", menu = [
-        { href = "examples.md", text = "Overview" },
-        { href = "examples/basics.md", text = "Basics" },
-        { href = "examples/markdown.md", text = "Markdown cells" },
-        { href = "examples/widths.md", text = "Widths" },
-        { href = "examples/include.md", text = "Including a CSV file" },
-        { href = "examples/fancy-table.md", text = "Fancy tables" },
-        { href = "examples/to-csv.md", text = "Tables to CSV" },
-    ] },
-    { href = "library.md", text = "Library" },
-    { href = "changelog.md", text = "Changelog" },
-]
-navbar.right = [
-    { icon = "github", href = "https://github.com/ickc/pantable", aria-label = "GitHub" },
-]
-
-[theme.vars]
-bootstrap-css = "site_libs/bootstrap/bootstrap-2d6f8b43adf503f37636fad50bc2e3c1.min.css"
-bootstrap-dark-css = "site_libs/bootstrap/bootstrap-dark-4bea3df6c691e7c4d7c3ec94fa2327dd.min.css"
-body-class = "nav-fixed quarto-light"
-search-sidebar = false
-search-navbar = true
-page-footer = true
-# {{< copyright-year 2016 >}} as rendered in 2026
-page-footer-left = "<p>© 2016–2026 Kolen Cheung · BSD-3-Clause</p>"
-repo-url = "https://github.com/ickc/pantable"
-repo-subdir = "docs"
-repo-branch = "main"
-repo-actions = "source issue"
+theme = "para"
+sitemap = true
 open-graph = true
-site-description = "CSV tables in pandoc's Markdown, and back"
-search-options = """{
-  "location": "navbar",
-  "copy-button": false,
-  "collapse-after": 3,
-  "panel-placement": "end",
-  "type": "overlay",
-  "limit": 50,
-  "keyboard-shortcut": [
-    "f",
-    "/",
-    "s"
-  ],
-  "show-item-context": false,
-  "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
-    "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
-    "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
-  }
-}"""
+footer = "<p>© 2016–2026 Kolen Cheung · BSD-3-Clause</p>"
+
+[site.repo]
+url = "https://github.com/ickc/pantable"
+subdir = "docs"
+actions = ["source", "issue"]
+
+# every Markdown file
+[[collections]]
+dir = ""
+exclude = []
+
+# the pages include the repository's README.md and CHANGELOG.md, above this folder
+[read]
+include-roots = [".."]
+
+# the filters the pages name (front matter, examples/_metadata.yml): pantable.lua
+# hands the document to the installed pantable, run here as that program (in the
+# page's folder: include.md's CSV is the page's)
+[filters]
+"pantable.lua" = { external = "pantable" }
+"../pantable.lua" = { external = "pantable" }
+"../example-source.lua" = { lua = "example-source.lua" }
 
 [profiles.html]
-# e-mail addresses written by a script, as the Quarto build had them
-options = ["--mathjax=https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-chtml.js", "--wrap=none", "--email-obfuscation=javascript"]
-# the fonts and MathJax's, as the Quarto build had them
-header-includes = """<link rel="preconnect" href="https://font.kolen.dev" />
-<link rel="preconnect" href="https://font.kolen.dev" crossorigin="" />
-<link rel="stylesheet" href="https://font.kolen.dev/assets/faces.css" />
-<script>window.MathJax = { output: { font: "mathjax-schola" } };</script>"""
-include-after-body = ["_mobile-toc.html", "_paragraphic.html"]
+email-obfuscation = "javascript"
+file = "{stem}.html"
+# the diagrams' light backdrop on the dark theme
+css = ["site.css"]
 
-[hooks]
-# the post graph, as the Quarto build makes it (paragraphic reads the rendered pages),
-# without the search page
-post-render = [["paragraphic", "build", "--site-url", "https://ickc.github.io/pantable/", "--preset", "quarto", "--groups", "directories", "--exclude", "404.html", "--exclude", "search/index.html", "{output}"]]
+[files]
+"site.css" = "site.css"
+
+[media]
+"" = ""
+
+[[nav]]
+href = "index.md"
+text = "Home"
+[[nav]]
+href = "graph.md"
+text = "Graph"
+[[nav]]
+text = "Examples"
+menu = [
+    { href = "examples.md", text = "Overview" },
+    { href = "examples/basics.md", text = "Basics" },
+    { href = "examples/markdown.md", text = "Markdown cells" },
+    { href = "examples/widths.md", text = "Widths" },
+    { href = "examples/include.md", text = "Including a CSV file" },
+    { href = "examples/fancy-table.md", text = "Fancy tables" },
+    { href = "examples/to-csv.md", text = "Tables to CSV" },
+]
+[[nav]]
+href = "library.md"
+text = "Library"
+[[nav]]
+href = "changelog.md"
+text = "Changelog"
+[[nav]]
+href = "https://github.com/ickc/pantable"
+text = "GitHub"
+
+# every page a node, coloured by its top directory; graph.md is the graph's
+# page, para placing the viewer after its words
+[graph]
+page = "graph.md"
+directories = 1
+exclude = ["graph.html", "404.html"]
+
+[search]

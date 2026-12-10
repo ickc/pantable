@@ -81,6 +81,5 @@ docs/_build
 # Mypy Cache
 .mypy_cache/
 
-# para.site: the built docs and its record store
+# the built docs
 /docs/output/
-/docs/.para/

@@ -25,6 +25,17 @@ jobs:
           locked: true
           cache: true
           cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+      # para's build cache (keyed on the site's path), kept between runs
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/para
+          key: para-${{ runner.os }}-${{ github.sha }}
+          restore-keys: para-${{ runner.os }}-
+      # para (https://github.com/ickc/parasite-rs) into ~/.local/opt/para, where the pixi tasks call it
+      - run: pixi run -e docs para-install
+      # The docs run pantable and their own Lua filter, and read files above
+      # docs/: all of which para does only in a trusted site.
+      - run: ~/.local/opt/para/bin/para trust docs
       - run: pixi run -e docs docs
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:

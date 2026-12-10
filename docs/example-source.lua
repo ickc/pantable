@@ -37,7 +37,7 @@ local function tab(tabs, name, text)
 end
 
 function Pandoc(doc)
-  if not quarto.doc.is_format("html") then return nil end
+  if not FORMAT:match("html") then return nil end
   local input = quarto.doc.input_file
 
   local tabs = pandoc.Blocks({})

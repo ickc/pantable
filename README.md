@@ -394,7 +394,9 @@ pixi run test        # the test suite, with the latest Python and pandoc
 pixi run -e test-py310 test   # the oldest supported Python and pandoc
 pixi run -e lint lint
 pixi run gen-golden  # regenerate tests/golden/*/expected/
-pixi run -e docs docs-preview
+pixi run -e docs para-install   # once per machine: para, the docs' site generator
+~/.local/opt/para/bin/para trust docs   # once: the docs run pantable and their own filter
+pixi run -e docs docs           # build the docs into docs/output
 ```
 
 The tests in `tests/test_golden.py` and `tests/test_roundtrip.py` run the
