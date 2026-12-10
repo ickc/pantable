@@ -18,7 +18,7 @@ and its colour is the part of the site it is in. Hover over a dot to see what it
 the page, or type in the box to find one by its title.
 
 ```{=html}
-<link rel="stylesheet" href="paragraphic.css">
+<link rel="stylesheet" href="paragraphic.css" />
 <div class="paragraphic" data-src="graph.json"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="paragraphic.js"></script>
