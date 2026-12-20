@@ -7,7 +7,7 @@ title = "pantable"
 description = "CSV tables in pandoc's Markdown, and back"
 url = "https://ickc.github.io/pantable/"
 lang = "en-US"
-theme = "para"
+theme = "ink"
 sitemap = true
 open-graph = true
 footer = "<p>© 2016–2026 Kolen Cheung · BSD-3-Clause</p>"
@@ -52,6 +52,8 @@ text = "Home"
 [[nav]]
 href = "graph.md"
 text = "Graph"
+icon = "graph"
+label = true
 [[nav]]
 text = "Examples"
 menu = [
@@ -72,6 +74,7 @@ text = "Changelog"
 [[nav]]
 href = "https://github.com/ickc/pantable"
 text = "GitHub"
+icon = "github"
 
 # every page a node, coloured by its top directory; graph.md is the graph's
 # page, para placing the viewer after its words
