@@ -161,6 +161,9 @@ uv = "*"
 # the pandoc pantable converts table cells with
 pandoc = "==3.10"
 graphviz = "*"
+# para's AVIF copies of the site's images (libavif, encoding with libaom)
+libavif = "*"
+aom = "*"
 
 [tool.pixi.feature.docs.tasks]
 para-install = { cmd = "curl -fsSL https://raw.githubusercontent.com/ickc/parasite-rs/main/scripts/install | sh -s -- $HOME/.local/opt/para", description = "Install or update para in ~/.local/opt/para (shared by every site on this machine)" }

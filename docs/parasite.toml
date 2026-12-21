@@ -84,3 +84,7 @@ directories = 1
 exclude = ["graph.html", "404.html"]
 
 [search]
+
+[images]
+# responsive images; AVIF needs libavif and aom in the pixi environment
+avif = true
