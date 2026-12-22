@@ -13,7 +13,9 @@ end
 
 -- The Markdown pandoc writes for the input, read with these filters.
 local function markdown_of(input, filters)
-  local args = {}
+  -- in the page's folder, where the files its tables include are
+  local dir = pandoc.path.directory(input)
+  local args = { "-c", 'cd "$1" && shift && exec pandoc "$@"', "sh", dir }
   for _, f in ipairs(filters) do
     table.insert(args, "--filter")
     table.insert(args, f)
@@ -21,7 +23,7 @@ local function markdown_of(input, filters)
   for _, a in ipairs({ "-t", "markdown", input }) do
     table.insert(args, a)
   end
-  local ok, out = pcall(pandoc.pipe, "pandoc", args, "")
+  local ok, out = pcall(pandoc.pipe, "sh", args, "")
   if not ok then
     io.stderr:write("example-source.lua: could not run pandoc for " ..
       input .. "; leaving out its output\n")
@@ -38,7 +40,7 @@ end
 
 function Pandoc(doc)
   if not FORMAT:match("html") then return nil end
-  local input = quarto.doc.input_file
+  local input = PANDOC_STATE.input_files[1]
 
   local tabs = pandoc.Blocks({})
   tab(tabs, "Markdown", read(input))
