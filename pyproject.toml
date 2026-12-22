@@ -154,7 +154,7 @@ lint = "ruff format --check src tests && ruff check src tests"
 [tool.pixi.feature.dev.dependencies]
 uv = "*"
 
-# The docs site, built by para (https://github.com/ickc/parasite-rs), installed
+# The docs site, built by para (https://github.com/ickc/parasite), installed
 # once per machine in ~/.local/opt/para; pantable (the workspace's) runs as its
 # filter.
 [tool.pixi.feature.docs.dependencies]
@@ -166,7 +166,7 @@ libavif = "*"
 aom = "*"
 
 [tool.pixi.feature.docs.tasks]
-para-install = { cmd = "curl -fsSL https://raw.githubusercontent.com/ickc/parasite-rs/main/scripts/install | sh -s -- $HOME/.local/opt/para", description = "Install or update para in ~/.local/opt/para (shared by every site on this machine)" }
+para-install = { cmd = "curl -fsSL https://raw.githubusercontent.com/ickc/parasite/main/scripts/install | sh -s -- $HOME/.local/opt/para", description = "Install or update para in ~/.local/opt/para (shared by every site on this machine)" }
 # -o: output/ may be a link to where the site is served, which para follows in a
 # site it does not trust only when named on the command line
 docs = { cmd = "$HOME/.local/opt/para/bin/para build -o output", cwd = "docs", description = "Build the documentation site with para into docs/output (only what changed)" }

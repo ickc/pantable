@@ -1,4 +1,4 @@
-# The docs site's config for para (https://github.com/ickc/parasite-rs), on its
+# The docs site's config for para (https://github.com/ickc/parasite), on its
 # para theme. Built with Quarto, then the Python para.site, until December 2026.
 # Built in docs/ by `pixi run -e docs docs`. Trusted (`para trust docs`): it
 # runs pantable and its own filter, and reads files above docs/.
