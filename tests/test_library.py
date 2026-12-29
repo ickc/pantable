@@ -8,10 +8,11 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import numpy as np
 import pytest
-from panflute import convert_text
+from panflute import CodeBlock, convert_text
 
-from pantable.ast import PanCodeBlock, PanTable
+from pantable.ast import PanCodeBlock, PanTable, PanTableOption
 from pantable.util import convert_texts, convert_texts_fast, eq_panflute_elems, parse_markdown_codeblock
 
 from .conftest import GOLDEN
@@ -99,3 +100,86 @@ def test_convert_texts_markdown_to_panflute(texts: list[str]) -> None:
 def test_convert_texts_panflute_to_markdown(texts: list[str]) -> None:
     elems = convert_texts(texts)
     assert texts == convert_texts_fast(elems, input_format="panflute", output_format="markdown")
+
+
+@pytest.mark.parametrize("markdown", [False, True])
+@pytest.mark.parametrize("transpose", [None, False, True], ids=["default", "false", "true"])
+@pytest.mark.parametrize(
+    "data,expected",
+    [
+        ("Planet,Earth,Mars\nMoons,1,2\n", [["Planet", "Earth", "Mars"], ["Moons", "1", "2"]]),
+        ("Planet,Earth,Mars\nMoons,1\n", [["Planet", "Earth", "Mars"], ["Moons", "1", ""]]),
+    ],
+    ids=["rectangular", "ragged"],
+)
+def test_csv_transpose(data: str, expected: list[list[str]], transpose: bool | None, markdown: bool) -> None:
+    options = {"markdown": markdown}
+    if transpose is not None:
+        options["transpose"] = transpose
+    table = PanCodeBlock.from_yaml_filter(data=data, options=options).to_pantablestr()
+    expected_array = np.array(expected)
+    if transpose:
+        expected_array = expected_array.T
+    np.testing.assert_array_equal(table.contents, expected_array)
+    assert table.shape == expected_array.shape
+
+
+def test_transpose_option() -> None:
+    options = PanTableOption.from_kwargs(transpose=True)
+    assert options.kwargs == {"transpose": True}
+    assert PanTableOption.from_kwargs(**options.kwargs) == options
+    assert "transpose" not in PanTableOption().kwargs
+
+
+@pytest.mark.parametrize("markdown", [False, True])
+@pytest.mark.parametrize(
+    "structure,expected_ms",
+    [({}, [1, 0, 2, 0]), ({"ms": [0, 0, 3, 0]}, [0, 0, 3, 0]), ({"ms": [2, 0, 1, 0]}, [2, 0, 1, 0])],
+    ids=["default-header", "no-header", "explicit-ms"],
+)
+def test_transpose_output_options(markdown: bool, structure: dict, expected_ms: list[int]) -> None:
+    table = PanCodeBlock.from_yaml_filter(
+        data="Planet,Earth,Mars\nMoons,1,2\n",
+        element=CodeBlock(""),
+        options={
+            "transpose": True,
+            "markdown": markdown,
+            "ns-head": [1],
+            "width": [0.25, 0.75],
+            "alignment": "LR",
+            "alignment-cells": "LR\nCD\nRL",
+            **structure,
+        },
+    ).to_pantablestr()
+    assert table.shape == (3, 2)
+    np.testing.assert_array_equal(table.ms, expected_ms)
+    np.testing.assert_array_equal(table.ns_head, [1])
+    np.testing.assert_array_equal(table.spec.col_widths, [0.25, 0.75])
+    assert table.spec.aligns.aligns_string == "LR"
+    assert table.aligns.aligns_string == "LR\nCD\nRL"
+    ast = table.to_pantable().to_panflute_ast()
+    assert len(ast.head.content) == expected_ms[0]
+    assert ast.colspec == [("AlignLeft", 0.25), ("AlignRight", 0.75)]
+
+
+@pytest.mark.parametrize("markdown", [False, True])
+def test_transpose_include(tmp_path: Path, markdown: bool) -> None:
+    path = tmp_path / "table.csv"
+    path.write_text("Planet;Earth;Mars\nMoons;1;2\n")
+    table = PanCodeBlock.from_yaml_filter(
+        data="ignored",
+        options={"include": str(path), "csv-kwargs": {"delimiter": ";"}, "transpose": True, "markdown": markdown},
+    ).to_pantablestr()
+    np.testing.assert_array_equal(table.contents, [["Planet", "Moons"], ["Earth", "1"], ["Mars", "2"]])
+
+
+def test_transpose_before_markdown_spans() -> None:
+    table = PanCodeBlock.from_yaml_filter(
+        data='"(2,1)\n**Planet**",Earth,Mars\nMoons,1,2\n',
+        element=CodeBlock(""),
+        options={"transpose": True, "markdown": True, "ms": [0, 0, 3, 0]},
+    ).to_pantablestr()
+    assert table.shape == (3, 2)
+    np.testing.assert_array_equal(table.cells.shape_at(0, 0), (2, 1))
+    assert table.contents[0, 0] == "**Planet**"
+    assert "Strong" in to_native(table.to_pantable().to_panflute_ast())

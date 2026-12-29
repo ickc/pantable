@@ -39,6 +39,19 @@ Mercury,0
 Venus,0
 ```
 
+With `transpose: true`, CSV stored with one field per row becomes one
+field per column. The first output row, `Planet,Moons`, becomes the
+header. `alignment` applies to the two output columns.
+
+```table
+---
+transpose: true
+alignment: LR
+---
+Planet,Earth,Mars
+Moons,1,2
+```
+
 A cell with a comma, a quote or a line break is quoted with double
 quotes, and a double quote inside it is doubled:
 

@@ -118,7 +118,7 @@ pandoc -F pantable -o README.html README.md
 
 Fenced code blocks is used, with a class `table`. See [Example].
 
-Optionally, YAML metadata block can be used within the fenced code block, following standard pandoc YAML metadata block syntax. 7 metadata keys are recognized:
+Optionally, YAML metadata block can be used within the fenced code block, following standard pandoc YAML metadata block syntax. The following metadata keys are recognized:
 
 `caption`
 
@@ -214,6 +214,15 @@ auto-width will be performed such that the sum of `width` equals this number.
 : If CSV table cell contains markdown syntax or not.
 
      Default: False
+
+`transpose`
+
+: If true, swap rows and columns after reading the CSV, whether from the code block or `include`.
+    Rows with missing cells are padded with empty cells before transposing.
+    Markdown cells and fancy-table syntax are parsed after transposing.
+    `ms`, `ns-head`, `width`, `alignment` and `alignment-cells` describe the output table.
+
+    Default: False
 
 `fancy_table`
 
