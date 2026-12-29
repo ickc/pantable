@@ -118,6 +118,7 @@ class PanTableOption:
     include_encoding: str = ""
     format: str = "csv"
     csv_kwargs: dict = field(default_factory=dict)
+    transpose: bool = False
 
     def __post_init__(self):
         """fall back to default if invalid type
@@ -702,6 +703,9 @@ class PanCodeBlock:
             str_array = load_func[options.format](self.data, options)
         except KeyError:
             raise ValueError(f"Unknown format: {options.format}") from None
+
+        if options.transpose:
+            str_array = str_array.T
 
         ms: np.ndarray[np.int64] | None
         icas_rowblock: np.ndarray[np.str_] | None
