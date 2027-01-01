@@ -38,7 +38,9 @@ When pantable does it:
 The `include` key in the YAML block is still supported. It reads the CSV
 from its file instead of the block's rows, relative to the directory
 pandoc runs in, and `include-encoding` sets that file's encoding when it
-is not UTF-8 (a CSV file saved by Microsoft Excel may need `utf-8-sig`):
+is not UTF-8 (a CSV file saved by Microsoft Excel may need `utf-8-sig`).
+It is also the one for a CSV file with a line that is only `---` or `...`,
+which in the block's text, so with the attribute too, marks the options:
 
 ```table
 ---
