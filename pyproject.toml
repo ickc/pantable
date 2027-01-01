@@ -1,10 +1,10 @@
 [build-system]
-requires = ["uv_build>=0.12,<0.13"]
+requires = ["uv_build>=0.12,<0.14"]
 build-backend = "uv_build"
 
 [project]
 name = "pantable"
-version = "0.15.0"
+version = "0.15.1"
 description = "A Python library for writing pandoc filters for tables with batteries included."
 readme = "README.md"
 license = "BSD-3-Clause"
@@ -83,10 +83,10 @@ source-include = [
     "docs/**",
     "CHANGELOG.md",
 ]
-# what Quarto writes
+# what para.site writes
 source-exclude = [
-    "docs/_site",
-    "docs/.quarto",
+    "docs/output",
+    "docs/.para",
 ]
 
 # pixi: development environments ###############################################
@@ -154,19 +154,23 @@ lint = "ruff format --check src tests && ruff check src tests"
 [tool.pixi.feature.dev.dependencies]
 uv = "*"
 
+# The docs site, built by para (https://github.com/ickc/parasite), installed
+# once per machine in ~/.local/opt/para; pantable (the workspace's) runs as its
+# filter.
 [tool.pixi.feature.docs.dependencies]
-quarto = ">=1.11.9,<2"
+# the pandoc pantable converts table cells with
+pandoc = "==3.10"
 graphviz = "*"
-# paragraphic, the post graph (ickc/quarto-template's README, "The post graph")
-beautifulsoup4 = "*"
-pyyaml = "*"
-
-[tool.pixi.feature.docs.pypi-dependencies]
-paragraphic = { version = ">=0.2.1,<0.3", extras = ["quarto"] }
+# para's AVIF copies of the site's images (libavif, encoding with libaom)
+libavif = "*"
+aom = "*"
 
 [tool.pixi.feature.docs.tasks]
-docs = { cmd = "quarto render docs", description = "Render the documentation site to docs/_site" }
-docs-preview = { cmd = "quarto preview docs", description = "Serve the documentation site with live reload" }
+para-install = { cmd = "curl -fsSL https://raw.githubusercontent.com/ickc/parasite/main/scripts/install | sh -s -- $HOME/.local/opt/para", description = "Install or update para in ~/.local/opt/para (shared by every site on this machine)" }
+# -o: output/ may be a link to where the site is served, which para follows in a
+# site it does not trust only when named on the command line
+docs = { cmd = "$HOME/.local/opt/para/bin/para build -o output", cwd = "docs", description = "Build the documentation site with para into docs/output (only what changed)" }
+docs-check = { cmd = "$HOME/.local/opt/para/bin/para check -o output", cwd = "docs", description = "Check that every built page is well-formed XHTML5" }
 dot = { cmd = "make -C docs/dot", description = "Redraw the diagrams in docs/dot" }
 
 [tool.coverage.paths]

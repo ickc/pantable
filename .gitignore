@@ -81,5 +81,5 @@ docs/_build
 # Mypy Cache
 .mypy_cache/
 
-# Quarto (it also writes docs/.gitignore)
-docs/_site/
+# the built docs
+/docs/output/

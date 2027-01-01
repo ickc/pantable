@@ -28,8 +28,9 @@ When pantable does it:
 - a relative path starts at the directory pandoc runs in, where panclude
   starts at the document's: the two agree when pandoc runs from the
   document's directory;
-- panclude's other attributes, `startLine`, `endLine`, `dedent` and
-  `raw`, are not read: the whole file is included, with a warning;
+- panclude's other attributes, `startLine`, `endLine`, `dedent`, `raw` and
+  `encoding`, are not read: the whole file is included, as UTF-8, with a
+  warning;
 - a file that cannot be read (missing, a directory, not UTF-8) leaves the
   code block as it is, with an error naming the path, as panclude leaves
   it.

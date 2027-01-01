@@ -14,7 +14,7 @@ from .conftest import GOLDEN, filter_path, pandoc
 
 CASES = GOLDEN / "pantable"
 # panclude.lua (https://github.com/ickc/panclude), at a fixed commit
-PANCLUDE = "https://raw.githubusercontent.com/ickc/panclude/aa6a0d53bbdf1209092733b59efb5220d6e46ff6/panclude.lua"
+PANCLUDE = "https://raw.githubusercontent.com/ickc/panclude/7d797023a403fc3ecd50a41c5ac50cd793d3db0e/panclude.lua"
 
 
 @pytest.mark.parametrize(
@@ -24,8 +24,8 @@ PANCLUDE = "https://raw.githubusercontent.com/ickc/panclude/aa6a0d53bbdf12090927
         ('include="csv_table_gbk.csv"', 'cannot include "csv_table_gbk.csv": not UTF-8. Codeblock shown as is.'),
         ('include="."', 'cannot include ".": cannot be read. Codeblock shown as is.'),
         (
-            'include="include_rows.csv" startLine=2 dedent=1',
-            'include="include_rows.csv": startLine, dedent ignored, run panclude first to use them.',
+            'include="include_rows.csv" startLine=2 dedent=1 encoding=GBK',
+            'include="include_rows.csv": startLine, dedent, encoding ignored, run panclude first to use them.',
         ),
     ],
     ids=["not-found", "not-utf8", "directory", "panclude-only"],

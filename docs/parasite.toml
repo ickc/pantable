@@ -1,0 +1,85 @@
+# The docs site's config for para (https://github.com/ickc/parasite), on its
+# para theme. Built with Quarto, then the Python para.site, until December 2026.
+# Built in docs/ by `pixi run -e docs docs`. Trusted (`para trust docs`): it
+# runs pantable and its own filter, and reads files above docs/.
+[site]
+title = "pantable"
+description = "CSV tables in pandoc's Markdown, and back"
+url = "https://ickc.github.io/pantable/"
+lang = "en-US"
+theme = "ink"
+sitemap = true
+open-graph = true
+footer = "<p>© 2016–2026 Kolen Cheung · BSD-3-Clause</p>"
+
+[site.repo]
+url = "https://github.com/ickc/pantable"
+subdir = "docs"
+actions = ["source", "issue"]
+
+# every Markdown file
+[[collections]]
+dir = ""
+exclude = []
+
+# the pages include the repository's README.md and CHANGELOG.md, above this folder
+[read]
+include-roots = [".."]
+
+# the filters the pages name (front matter, examples/_metadata.yml): pantable.lua
+# hands the document to the installed pantable, run here as that program (in the
+# page's folder: include.md's CSV is the page's)
+[filters]
+"pantable.lua" = { external = "pantable" }
+"../pantable.lua" = { external = "pantable" }
+"../example-source.lua" = { lua = "example-source.lua" }
+
+[profiles.html]
+email-obfuscation = "javascript"
+file = "{stem}.html"
+# the diagrams' light backdrop on the dark theme
+css = ["site.css"]
+
+[files]
+"site.css" = "site.css"
+
+[media]
+"" = ""
+
+[[nav]]
+href = "index.md"
+text = "Home"
+[[nav]]
+text = "Examples"
+menu = [
+    { href = "examples.md", text = "Overview" },
+    { href = "examples/basics.md", text = "Basics" },
+    { href = "examples/markdown.md", text = "Markdown cells" },
+    { href = "examples/widths.md", text = "Widths" },
+    { href = "examples/include.md", text = "Including a CSV file" },
+    { href = "examples/fancy-table.md", text = "Fancy tables" },
+    { href = "examples/to-csv.md", text = "Tables to CSV" },
+]
+[[nav]]
+href = "library.md"
+text = "Library"
+[[nav]]
+href = "changelog.md"
+text = "Changelog"
+[[nav]]
+href = "https://github.com/ickc/pantable"
+text = "GitHub"
+icon = "github"
+
+# every page a node, coloured by its top directory; graph.md is the graph's
+# page, para placing the viewer after its words
+[graph]
+page = "graph.md"
+directories = 1
+exclude = ["graph.html", "404.html"]
+
+[search]
+
+[images]
+# responsive images; AVIF needs libavif and aom in the pixi environment
+avif = true

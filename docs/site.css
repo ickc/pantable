@@ -1,0 +1,11 @@
+/* The site's own styles, in the para theme's colours. */
+
+/* Diagrams are SVGs with a transparent background and dark ink (Graphviz),
+   which vanish on the dark theme: give them the light page they were drawn on,
+   except one marked `.dark-content` (or inside a div that is), the variant
+   drawn for the dark theme. */
+main img[src$=".svg"]:not(.dark-content, .dark-content img) {
+  background: light-dark(transparent, #fff);
+  border-radius: 0.3rem;
+  padding: 0.5rem;
+}

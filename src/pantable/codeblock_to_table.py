@@ -13,7 +13,7 @@ if TYPE_CHECKING:
 logger = getLogger("pantable")
 
 # panclude's attributes beside include, which pantable does not read
-PANCLUDE_ONLY = ("startLine", "endLine", "start-line", "end-line", "dedent", "raw")
+PANCLUDE_ONLY = ("startLine", "endLine", "start-line", "end-line", "dedent", "raw", "encoding")
 
 
 def include_attribute(element: CodeBlock) -> bool:
